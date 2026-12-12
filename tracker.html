@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2314100E'/%3E%3Ctext x='32' y='44' font-family='Georgia,serif' font-size='34' text-anchor='middle' fill='%23EDE4D8'%3EW%3C/text%3E%3C/svg%3E">
+<meta name="theme-color" content="#E4DACB">
+<title>Hair tracker | WillsCut</title>
+<meta name="description" content="Tell WillsCut how your cut was done and see how long it stays fresh and when to book your next visit. An estimate, saved only on your phone.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{--stone:#E4DACB;--pool:#F6EFE3;--ink:#241A15;--mute:#5E5046;--bronze:#7A4C2E;--esp:#14100E;--line:rgba(36,26,21,.28);
+  --serif:'Fraunces',Georgia,serif;--sans:'Hanken Grotesk',system-ui,-apple-system,'Segoe UI',sans-serif;--pad:clamp(20px,4.4vw,64px)}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;min-height:100vh;color:var(--ink);font:400 17px/1.55 var(--sans);
+  background:radial-gradient(900px 600px at 78% 8%,var(--pool),rgba(246,239,227,0) 70%),linear-gradient(180deg,#E8DECF,var(--stone) 40%,#DACDB9)}
+a{color:inherit}
+.top{display:flex;justify-content:space-between;align-items:center;padding:22px var(--pad)}
+.brand{font:400 26px/1 var(--serif);letter-spacing:-.01em;text-decoration:none}
+.back{font-size:14px;font-weight:600;text-decoration:none;border-bottom:1px solid currentColor;padding-bottom:2px}
+.tag{font:600 11px/1 var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--bronze)}
+main{max-width:1100px;margin:0 auto;padding:clamp(24px,6vw,64px) var(--pad) 80px}
+h1{margin:16px 0 0;font:300 clamp(44px,8vw,92px)/.98 var(--serif);letter-spacing:-.025em}
+.lead{margin:22px 0 0;max-width:560px;color:var(--mute);font-size:18px}
+.grid{margin-top:clamp(36px,6vw,64px);display:grid;gap:clamp(40px,6vw,80px);grid-template-columns:1fr}
+@media (min-width:900px){.grid{grid-template-columns:minmax(0,420px) minmax(0,1fr);align-items:start}}
+.field{padding:22px 0;border-top:1px solid var(--line)}
+.field:last-of-type{border-bottom:1px solid var(--line)}
+.field label,.field .lab{display:flex;justify-content:space-between;align-items:baseline;gap:16px;font:600 15px/1.3 var(--sans)}
+.field .hint{display:block;margin-top:6px;font-weight:400;font-size:14px;color:var(--mute)}
+.ends{display:flex;justify-content:space-between;margin-top:8px;font-size:13px;color:var(--mute)}
+input[type=date]{width:100%;margin-top:12px;padding:13px 14px;font:400 17px var(--sans);color:var(--ink);background:rgba(255,255,255,.45);border:1px solid var(--line);border-radius:6px}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:34px;margin:10px 0 0;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:2px;background:var(--ink);opacity:.55}
+input[type=range]::-moz-range-track{height:2px;background:rgba(36,26,21,.55)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-12px;border-radius:50%;background:var(--bronze);border:3px solid var(--pool);box-shadow:0 1px 6px rgba(36,26,21,.35)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--bronze);border:3px solid var(--pool);box-shadow:0 1px 6px rgba(36,26,21,.35)}
+input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--bronze);outline-offset:3px}
+.seg{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.seg button{padding:13px 10px;font:500 15px var(--sans);color:var(--ink);background:transparent;border:0;cursor:pointer}
+.seg button+button{border-left:1px solid var(--line)}
+.seg button[aria-pressed=true]{background:var(--ink);color:var(--pool)}
+.seg3{grid-template-columns:repeat(3,1fr)}
+[hidden]{display:none!important}
+.out{position:relative}
+.status{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.status h2{margin:0;font:300 clamp(36px,5.4vw,60px)/1 var(--serif);letter-spacing:-.02em}
+.pct{font:600 14px var(--sans);color:var(--bronze)}
+.dates{margin:22px 0 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.dates div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.dates span{color:var(--mute);font-size:15px}
+.dates b{font-weight:600;text-align:right}
+.chart{margin-top:30px}
+.chart svg{display:block;width:100%;height:auto;overflow:visible}
+.growth{margin:22px 0 0;max-width:520px;color:var(--mute);font-size:15px}
+.actions{margin-top:28px;display:flex;flex-wrap:wrap;gap:12px 22px;align-items:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;padding:17px 30px;border-radius:999px;background:var(--esp);color:#EDE4D8;font:600 16px var(--sans);text-decoration:none;border:0;cursor:pointer}
+.lnk{font-weight:600;font-size:15px;background:none;border:0;border-bottom:1px solid currentColor;padding:0 0 2px;cursor:pointer;color:var(--ink);text-decoration:none;font-family:var(--sans)}
+.fine{margin:34px 0 0;max-width:560px;font-size:13.5px;color:var(--mute);line-height:1.6}
+footer{padding:0 var(--pad) 40px;text-align:center;font-size:13px;color:var(--mute)}
+@media (max-width:640px){.btn{width:100%}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<header class="top">
+  <a class="brand" href="/">WillsCut</a>
+  <a class="back" href="/">Back to the site</a>
+</header>
+
+<main>
+  <div class="tag">Hair tracker</div>
+  <h1>When is your cut due?</h1>
+  <p class="lead">Tell me how it was cut. You will see how long it stays fresh and when to book your next visit. It is an estimate, based on how I cut.</p>
+
+  <div class="grid">
+    <section aria-label="How your cut was done">
+      <div class="field">
+        <label for="date">Day of the cut</label>
+        <input id="date" type="date">
+      </div>
+      <div class="field">
+        <div class="lab" id="styleL">The cut</div>
+        <div class="seg seg3" role="group" aria-labelledby="styleL">
+          <button type="button" data-style="round" aria-pressed="true">Round cut</button>
+          <button type="button" data-style="low" aria-pressed="false">Low cut</button>
+          <button type="button" data-style="other" aria-pressed="false">Other</button>
+        </div>
+        <span class="hint" id="styleNote" style="margin-top:12px"></span>
+      </div>
+      <div class="field" id="fLower">
+        <div class="lab" id="lowerL">Lower part</div>
+        <span class="hint">The area around the ears and the neck.</span>
+        <div class="seg" role="group" aria-labelledby="lowerL">
+          <button type="button" data-lower="skin" aria-pressed="true">Skin fade</button>
+          <button type="button" data-lower="notskin" aria-pressed="false">Not skin</button>
+        </div>
+        <span class="hint" id="lowerNote" style="margin-top:12px"></span>
+      </div>
+      <div class="field" id="fClose" hidden>
+        <label for="close"><span>How close</span><span id="closeV" style="font-weight:400;color:var(--mute)"></span></label>
+        <span class="hint">Where the lever on the side of the clipper was set.</span>
+        <input id="close" type="range" min="0" max="100" value="20" aria-describedby="closeEnds">
+        <div class="ends" id="closeEnds"><span>Lever closed</span><span>Lever highest</span></div>
+        <div class="lab" id="dirL" style="margin-top:22px">Direction</div>
+        <div class="seg" role="group" aria-labelledby="dirL">
+          <button type="button" id="dirWith" aria-pressed="false">With the hair</button>
+          <button type="button" id="dirAgainst" aria-pressed="true">Against the hair</button>
+        </div>
+      </div>
+      <div class="field" id="fTop">
+        <label for="top"><span>Length on top</span></label>
+        <input id="top" type="range" min="0" max="100" value="50">
+        <div class="ends"><span>Short</span><span>Long</span></div>
+        <div id="fTopType"><div class="lab" id="topTL" style="margin-top:22px">The top</div>
+        <div class="seg" role="group" aria-labelledby="topTL">
+          <button type="button" data-top="afro" aria-pressed="true">Afro / curly</button>
+          <button type="button" data-top="short" aria-pressed="false">Waves or short</button>
+        </div></div>
+      </div>
+    </section>
+
+    <section aria-label="How long you will hold it">
+      <div class="field"><div class="lab" id="waitL">How long will you hold it?</div>
+        <span class="hint">Once new hair covers the fade and the shape at the front, the look is gone.</span>
+        <div class="seg" role="group" aria-labelledby="waitL">
+          <button type="button" data-wait="sharp" aria-pressed="true">Keep it sharp</button>
+          <button type="button" data-wait="stretch" aria-pressed="false">Stretch it, about a month</button>
+        </div></div>
+    </section>
+    <section class="out" aria-live="polite" aria-label="Your result">
+      <div class="status"><h2 id="state">Fully fresh</h2><span class="pct" id="pct"></span></div>
+      <div class="dates">
+        <div><span>Fully fresh until</span><b id="dFresh"></b></div>
+        <div><span>Time to book by</span><b id="dDue"></b></div>
+        <div><span>Today is</span><b id="dDay"></b></div>
+      </div>
+      <div class="chart">
+        <svg id="svg" viewBox="0 0 600 220" role="img" aria-label="How fresh the cut looks over the days after the cut"></svg>
+      </div>
+      <p class="growth" id="growth"></p>
+      <div class="actions">
+        <a class="btn" id="book" href="#" target="_blank" rel="noopener">Book my next visit</a>
+        <button class="lnk" id="ics" type="button">Remind me on my calendar</button>
+      </div>
+      <p class="fine">An estimate, not a promise. Hair grows at about 1 to 1.5 cm a month, and every head is different. This page keeps your answers only on this phone. Nothing is sent to me or stored anywhere else.
+        <button class="lnk" id="clear" type="button" style="margin-left:6px">Clear</button></p>
+    </section>
+  </div>
+</main>
+<footer>WillsCut · Mobile barber · Lagos</footer>
+
+<script>
+(function(){
+  'use strict';
+  /* The numbers below are the tuning knobs. Change them to match how your cuts really age. */
+  var CFG = {
+    whatsapp: '2347088686355',
+    freshBase: 7,        /* days a cut stays fully fresh, before adjustments */
+    freshOpen: 0,        /* extra fresh days when the lever is open (a looser cut) */
+    freshTop: 0,       /* extra fresh days for longer hair on top */
+    againstPenalty: 0,
+    afroFresh: 0,        /* a curly afro top hides new growth, so the cut stays fresh a day longer */
+    afroFade: 0,         /* and fades a day more slowly */  /* going against the grain cuts closer, so regrowth shows a little sooner */
+    fadeBase: 7,         /* days from fully fresh to due for a new cut */
+    fadeTop: 0,          /* longer top fades more slowly */
+    dueSharp: 14,        /* book by this day if the client wants to stay sharp */
+    dueStretch: 30,      /* book by this day if the client is happy to stretch it */
+    growthLo: .33, growthHi: .5   /* mm of hair growth per day (about 1 to 1.5 cm a month) */
+  };
+  var $ = function(id){ return document.getElementById(id); };
+  var wait = 'sharp', DAY = 864e5, against = true, style = 'round', lower = 'skin', topType = 'afro';
+  var fmt = new Intl.DateTimeFormat('en-GB', { weekday:'short', day:'numeric', month:'short' });
+
+  function startOfDay(d){ return new Date(d.getFullYear(), d.getMonth(), d.getDate(), 12); }
+  function iso(d){ return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0'); }
+  function addDays(d, n){ return new Date(d.getTime() + n * DAY); }
+  function smooth(x){ x = Math.max(0, Math.min(1, x)); return x * x * (3 - 2 * x); }
+
+  var today = startOfDay(new Date());
+  $('date').max = iso(today);
+  $('date').value = iso(today);
+
+  try { var saved = JSON.parse(localStorage.getItem('wc-tracker2') || 'null');
+    if (saved) { if (saved.date && saved.date <= iso(today)) $('date').value = saved.date;
+      $('close').value = saved.close; $('top').value = saved.top; against = !!saved.against;
+      style = saved.style || style; lower = saved.lower || lower; topType = saved.topType || topType; wait = saved.wait || wait; } } catch (e) {}
+
+  /* what the choices mean for the lever (c: 0 closed .. 1 highest) and the direction */
+  function settings(){
+    if (style === 'low') return { c: 1, ag: false };
+    if (style === 'round') return lower === 'skin' ? { c: 0, ag: false } : { c: 1, ag: true };
+    return { c: $('close').value / 100, ag: against };
+  }
+  function model(){
+    var st = settings(), t = $('top').value / 100, afro = topType === 'afro' && style !== 'low';
+    var fresh = CFG.freshBase + CFG.freshOpen * st.c + CFG.freshTop * t - (st.ag ? CFG.againstPenalty : 0) + (afro ? CFG.afroFresh : 0);
+    fresh = Math.max(3, Math.round(fresh));
+    var due = wait === 'stretch' ? CFG.dueStretch : CFG.dueSharp;
+    return { fresh: fresh, due: due };
+  }
+  function freshness(d, m){
+    if (d <= m.fresh) return 100;
+    return 100 * (1 - smooth((d - m.fresh) / (m.due + 7 - m.fresh)));   /* one smooth fade, about half fresh when it is due */
+  }
+  function text(id, v){ $(id).textContent = v; }
+
+  function render(){
+    var c = +$('close').value, m = model();
+    var isRound = style === 'round', isOther = style === 'other';
+    $('fLower').hidden = !isRound; $('fClose').hidden = !isOther; $('fTopType').hidden = style === 'low'; $('styleNote').textContent = style === 'low' ? 'Lever at its highest, cut with the direction of the hair.' : '';
+    document.querySelectorAll('[data-style]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.style === style)); });
+    document.querySelectorAll('[data-lower]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.lower === lower)); });
+    document.querySelectorAll('[data-wait]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.wait === wait)); });
+    document.querySelectorAll('[data-top]').forEach(function(b){ b.setAttribute('aria-pressed', String(b.dataset.top === topType)); });
+    $('lowerNote').textContent = lower === 'skin' ? 'Taken down to the skin.' : 'Lever at its highest, cut against the hair.';
+    var cut = startOfDay(new Date($('date').value + 'T12:00:00'));
+    if (isNaN(cut) || cut > today) cut = today;
+    var day = Math.round((today - cut) / DAY);
+    var f = freshness(day, m);
+    text('closeV', c < 15 ? 'very close' : c < 45 ? 'close' : c < 75 ? 'medium' : 'open');
+    $('dirWith').setAttribute('aria-pressed', String(!against)); $('dirAgainst').setAttribute('aria-pressed', String(against));
+
+    var state = day <= m.fresh ? 'Fully fresh' : day < m.due - 2 ? 'Fading' : day <= m.due ? 'Book soon' : 'Due for a new cut';
+    text('state', state); text('pct', Math.round(f) + '% fresh');
+    var freshOn = addDays(cut, m.fresh), dueOn = addDays(cut, m.due);
+    text('dFresh', fmt.format(freshOn)); text('dDue', fmt.format(dueOn));
+    text('dDay', 'Day ' + day + (day === 0 ? ' (cut day)' : ''));
+    var lo = Math.round(m.due * CFG.growthLo * 10) / 10, hi = Math.round(m.due * CFG.growthHi * 10) / 10;
+    text('growth', 'By the time it is due, expect roughly ' + lo + ' to ' + hi + ' mm of new growth.');
+
+    /* chart */
+    var W = 600, H = 220, L = 8, R = 8, T = 18, B = 40, span = m.due + 9, X = function(d){ return L + (W - L - R) * d / span; }, Y = function(p){ return T + (H - T - B) * (1 - p / 100); };
+    var pts = [], i; for (i = 0; i <= span * 4; i++) { var d = i / 4; pts.push(X(d).toFixed(1) + ',' + Y(freshness(d, m)).toFixed(1)); }
+    var ty = H - B, xf = X(m.fresh), xd = X(m.due), xt = X(Math.min(day, span));
+    var s = '<defs><linearGradient id="g" x1="0" x2="1"><stop offset="0" stop-color="#7A4C2E" stop-opacity=".16"/><stop offset="1" stop-color="#7A4C2E" stop-opacity=".02"/></linearGradient></defs>' +
+      '<rect x="' + X(0) + '" y="' + T + '" width="' + (xf - X(0)) + '" height="' + (ty - T) + '" fill="rgba(246,239,227,.7)"/>' +
+      '<rect x="' + xf + '" y="' + T + '" width="' + (xd - xf) + '" height="' + (ty - T) + '" fill="url(#g)"/>' +
+      '<line x1="' + L + '" x2="' + (W - R) + '" y1="' + ty + '" y2="' + ty + '" stroke="rgba(36,26,21,.4)"/>' +
+      '<polyline points="' + pts.join(' ') + '" fill="none" stroke="#241A15" stroke-width="2.4" stroke-linejoin="round"/>' +
+      '<line x1="' + xt + '" x2="' + xt + '" y1="' + T + '" y2="' + ty + '" stroke="#7A4C2E" stroke-width="1.5" stroke-dasharray="3 4"/>' +
+      '<circle cx="' + xt + '" cy="' + Y(f) + '" r="7" fill="#7A4C2E" stroke="#F6EFE3" stroke-width="3"/>' +
+      '<g font-family="Hanken Grotesk,sans-serif" font-size="13" fill="#5E5046">' +
+      '<text x="' + L + '" y="' + (H - 14) + '">Cut day</text>' +
+      '<text x="' + xf + '" y="' + (H - 14) + '" text-anchor="middle">Fresh until</text>' +
+      '<text x="' + xd + '" y="' + (H - 14) + '" text-anchor="middle">Book by</text></g>';
+    $('svg').innerHTML = s;
+
+    /* booking message */
+    var msg = 'Hi, I would like to book a visit around ' + fmt.format(dueOn) + '. My area is: ';
+    $('book').href = 'https://wa.me/' + CFG.whatsapp + '?text=' + encodeURIComponent(msg);
+    try { localStorage.setItem('wc-tracker2', JSON.stringify({ date: iso(cut), close: c, top: +$('top').value, against: against, style: style, lower: lower, topType: topType, wait: wait })); } catch (e) {}
+    render.m = m; render.dueOn = dueOn;
+  }
+
+  ['date','close','top'].forEach(function(id){ $(id).addEventListener('input', render); });
+  document.querySelectorAll('[data-style]').forEach(function(b){ b.addEventListener('click', function(){ style = b.dataset.style; render(); }); });
+  document.querySelectorAll('[data-lower]').forEach(function(b){ b.addEventListener('click', function(){ lower = b.dataset.lower; render(); }); });
+  document.querySelectorAll('[data-wait]').forEach(function(b){ b.addEventListener('click', function(){ wait = b.dataset.wait; render(); }); });
+  document.querySelectorAll('[data-top]').forEach(function(b){ b.addEventListener('click', function(){ topType = b.dataset.top; render(); }); });
+  $('dirWith').addEventListener('click', function(){ against = false; render(); });
+  $('dirAgainst').addEventListener('click', function(){ against = true; render(); });
+  $('clear').addEventListener('click', function(){ try { localStorage.removeItem('wc-tracker2'); } catch (e) {} $('date').value = iso(today); $('close').value = 20; $('top').value = 50; against = true; style = 'round'; lower = 'skin'; topType = 'afro'; wait = 'sharp'; render(); });
+
+  /* calendar reminder: a small .ics file, made on the phone, nothing uploaded */
+  $('ics').addEventListener('click', function(){
+    var d = render.dueOn, d2 = addDays(d, 1), p = function(x){ return x.getFullYear() + String(x.getMonth() + 1).padStart(2,'0') + String(x.getDate()).padStart(2,'0'); };
+    var ics = 'BEGIN:VCALENDAR\r\nVERSION:2.0\r\nPRODID:-//WillsCut//Tracker//EN\r\nBEGIN:VEVENT\r\nUID:' + Date.now() + '@willscut\r\nDTSTAMP:' + new Date().toISOString().replace(/[-:]/g,'').split('.')[0] + 'Z\r\nDTSTART;VALUE=DATE:' + p(d) + '\r\nDTEND;VALUE=DATE:' + p(d2) + '\r\nSUMMARY:Book my next WillsCut visit\r\nBEGIN:VALARM\r\nTRIGGER:-P1D\r\nACTION:DISPLAY\r\nDESCRIPTION:Time to book your next cut\r\nEND:VALARM\r\nEND:VEVENT\r\nEND:VCALENDAR\r\n';
+    var a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([ics], { type:'text/calendar' })); a.download = 'willscut-reminder.ics';
+    document.body.appendChild(a); a.click(); setTimeout(function(){ URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  });
+  render();
+})();
+</script>
+</body>
+</html>
